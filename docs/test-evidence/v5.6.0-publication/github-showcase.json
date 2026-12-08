@@ -1,0 +1,13 @@
+{
+  "output": {
+    "zh": {
+      "images": 27,
+      "missing": []
+    },
+    "en": {
+      "images": 27,
+      "missing": []
+    }
+  },
+  "failures": []
+}
