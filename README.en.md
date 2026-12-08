@@ -1,16 +1,119 @@
-# Capylulu Magic Factory
+<h1 align="center">Capylulu Magic Factory</h1>
 
-[简体中文](README.md) · [Test report](docs/TEST_REPORT.md) · [Asset rights](ASSET_LICENSE.md)
+<p align="center"><strong>Drop a coin. Make a little magic.</strong></p>
+<p align="center">A playable 3D citrus workshop with 56 holographic cards, day, night and light snow.</p>
 
-A playable Three.js miniature workshop. Drop a coin, follow a mechanical track through a staged magic sequence, then turn a layered holographic card under the light. This is an unofficial, non-commercial fan project and a personal engineering portfolio.
+<p align="center">
+  <a href="https://liuliuliu681.github.io/Capylulu-Magic-Factory/"><img src="docs/showcase/badges/play-en.png" alt="Play online" width="106"></a>
+  <a href="https://github.com/liuliuliu681/Capylulu-Magic-Factory/releases/download/v5.6.0/Capylulu-Magic-Factory-v5.6.0-Windows-x64.zip"><img src="docs/showcase/badges/windows-en.png" alt="Download the Windows demo" width="166"></a>
+  <a href="https://liuliuliu681.github.io/Capylulu-Magic-Factory/trailer.html"><img src="docs/showcase/badges/trailer-en.png" alt="Watch the gameplay trailer" width="138"></a>
+</p>
 
-![The workshop in daylight, captured from the running production build](docs/showcase/cover.png)
+<p align="center">
+  <img src="docs/showcase/badges/typescript.png" alt="TypeScript" width="80">
+  <img src="docs/showcase/badges/three.png" alt="Three.js" width="62">
+  <img src="docs/showcase/badges/glsl.png" alt="WebGL and GLSL" width="106">
+  <a href="LICENSE"><img src="docs/showcase/badges/mit.png" alt="MIT code license" width="75"></a>
+</p>
 
-[Single draw and foil inspection GIF](docs/showcase/single-draw.gif) · [Triple draw and particle effects GIF](docs/showcase/triple-draw.gif) · [Collection album GIF](docs/showcase/collection-album.gif)
+<p align="center">
+  <a href="README.md">简体中文</a> ·
+  <a href="https://github.com/liuliuliu681/Capylulu-Magic-Factory/releases/tag/v5.6.0">v5.6.0</a> ·
+  <a href="docs/TEST_REPORT.md">Test report</a> · <a href="docs/PLAYER_RELEASE_QA.md">Release QA</a> ·
+  <a href="PROJECT_RESUME.md">Portfolio notes</a>
+</p>
 
-[Card inspection](docs/showcase/holo-card.png) · [Three-card reveal](docs/showcase/triple-reveal.png) · [Album](docs/showcase/collection.png) · [Night](docs/showcase/workshop-night.png) · [Snow](docs/showcase/workshop-snow.png) · [Mobile viewport](docs/showcase/mobile-card.png)
+<p align="center"><a href="https://liuliuliu681.github.io/Capylulu-Magic-Factory/"><img src="docs/showcase/hero.webp" alt="The working daylight scene, citrus machine and Capylulu figure" width="1150"></a></p>
 
-## Run locally
+## Step into the workshop
+
+Orbit the tiny orchard, drop a coin and watch the spiral track wake up. Open the orange chest, turn a card under the light and send it flying into your album. Draws are free. Each slot in a triple draw is sampled independently and can repeat.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>Single draw</strong><br>
+      <img src="docs/showcase/single-draw.gif" alt="A single draw builds to a burst and reveals a foil card" width="600"><br>
+      Follow the charge, the magical burst and the card rising out of the chest.
+    </td>
+    <td width="50%" valign="top"><strong>Triple draw</strong><br>
+      <img src="docs/showcase/triple-draw.gif" alt="Three cards flip and fly into the album" width="600"><br>
+      Reveal each card in its own slot, then send the whole draw into the collection.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>UR reveal and foil inspection</strong><br>
+      <img src="docs/showcase/ur-holo.gif" alt="Autumn UR card with maple particles, glitter and a reversible card back" width="600"><br>
+      Glowing maple leaves, layered parallax, moving foil and a fully rendered reverse. <a href="docs/showcase/ur-showcase.webp">Full-resolution still</a>
+    </td>
+    <td width="50%" valign="top"><strong>Collection album</strong><br>
+      <img src="docs/showcase/collection-album.gif" alt="The album turns a page and reveals collected cards" width="600"><br>
+      Three chapters, 14 pages and a way to reopen each collected card.
+    </td>
+  </tr>
+</table>
+
+## The 56-card collection
+
+<table><tr>
+  <td width="33%" align="center"><strong>R · Basic</strong><br>
+    <img src="public/assets/cards/thumbs/card_35.webp" alt="Watermelon Break" width="151"><br>
+    Watermelon Break<br><sub>32 cards · 60%</sub>
+  </td>
+  <td width="33%" align="center"><strong>XR · Starlight</strong><br>
+    <img src="public/assets/cards/thumbs/card_55.webp" alt="A Little Angler" width="151"><br>
+    A Little Angler<br><sub>16 cards · 28%</sub>
+  </td>
+  <td width="33%" align="center"><strong>UR · Dream Vault</strong><br>
+    <img src="public/assets/cards/thumbs/card_28.webp" alt="Autumn Leaves and Tea" width="151"><br>
+    Autumn Leaves and Tea<br><sub>8 cards · 12%</sub>
+  </td>
+</tr></table>
+
+## Starlight, light snow and touch
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>Starlight orchard</strong><br>
+      <img src="docs/showcase/night.webp" alt="The workshop under the moon and glowing lanterns" width="600"><br>
+      Switch to night for a new lighting palette, score and ambience.
+    </td>
+    <td width="50%" valign="top"><strong>Light snow</strong><br>
+      <img src="docs/showcase/snow.webp" alt="Snow falling in the workshop at night" width="600"><br>
+      Choose the weather in Settings. Snow works with both lighting themes.
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>Watch the falling snow</summary>
+<p align="center"><img src="docs/showcase/snow-orbit.gif" alt="Live camera orbit through falling snow" width="540"></p>
+</details>
+
+<p align="center">
+  <img src="docs/showcase/mobile-workshop.webp" alt="The workshop in a narrow touch layout" width="155">
+  <img src="docs/showcase/mobile-card.webp" alt="Card inspection in a narrow touch layout" width="155">
+  <img src="docs/showcase/mobile-album.webp" alt="The collection album in a narrow touch layout" width="155">
+</p>
+
+<p align="center"><sub>Captured in Edge with a 390×844 touch viewport.</sub></p>
+
+## Gameplay trailer
+
+<p align="center"><a href="https://liuliuliu681.github.io/Capylulu-Magic-Factory/trailer.html"><img src="docs/showcase/trailer-poster.webp" alt="Play the 48-second v5.6.0 gameplay trailer" width="860"></a></p>
+
+The footage comes from the Windows demo. It covers camera orbits, day and night, moving snow, single and triple draws, foil inspection and card collection. The soundtrack comes from the game. Draw inputs were fixed for reproducible shots. [Watch online](https://liuliuliu681.github.io/Capylulu-Magic-Factory/trailer.html) · [Download MP4](https://github.com/liuliuliu681/Capylulu-Magic-Factory/releases/download/v5.6.0/Capylulu-Magic-Factory-v5.6.0-Trailer.mp4)
+
+## Play
+
+- **Browser.** Open [Play online](https://liuliuliu681.github.io/Capylulu-Magic-Factory/) in a WebGL 2 browser. The first interaction enables sound.
+- **Windows portable demo.** Download [v5.6.0 for Windows x64 (245.5 MiB)](https://github.com/liuliuliu681/Capylulu-Magic-Factory/releases/download/v5.6.0/Capylulu-Magic-Factory-v5.6.0-Windows-x64.zip), fully extract the ZIP and double-click **启动快乐魔法工坊.exe**. Keep the launcher open while playing. Requires Windows 10/11 x64, the system .NET Framework 4.x and a WebGL 2 browser such as Edge or Chrome. No Node.js or npm is needed for this package.
+- **Saves.** Each browser origin keeps its own progress. Use JSON export and import in the album to move your collection between web and local installations.
+
+Package size, SHA-256 and usage notes are in the [release notes](https://github.com/liuliuliu681/Capylulu-Magic-Factory/releases/tag/v5.6.0).
+
+## Engineering
+
+### Run the source locally
 
 Use Node.js 22 or later and a WebGL 2 browser. Runtime card layers, models, and audio are included.
 
@@ -28,14 +131,7 @@ npm run preview:dist
 
 The wrapper directs temporary build files into the project. Run `npm run build -- --release` to produce the allowlisted, fingerprinted site under `.tmp/portable-build/site/`. Save data is scoped to the browser origin. Use the album's JSON export and import when moving between origins. [Deployment guide](docs/DEPLOYMENT.md)
 
-## What the project does
-
-- Runs a single or triple draw through a state-driven machine ceremony, camera transitions, and rarity-themed effects. In a triple draw, each card can be revealed and inspected individually before collecting all three.
-- Renders 56 distinct cards with GLSL parallax, moving foil, sparkles and rounded card edges. The 14-page album supports filters, reopening collected cards, and progress export.
-- Supports day and night, clear and snowy weather, synthesized audio and recorded score stems, quality presets, reduced motion and reduced flashes. Recorded score stems are rendered offline from the project composition script.
-- Samples each slot independently. Pool weights are 60% R (32 cards), 28% XR (16 cards), and 12% UR (8 cards).
-
-## Architecture
+### Architecture
 
 ```mermaid
 flowchart LR

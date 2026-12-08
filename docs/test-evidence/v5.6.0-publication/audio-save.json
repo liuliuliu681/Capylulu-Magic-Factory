@@ -1,0 +1,14 @@
+{
+  "audioContext": "running",
+  "nonzeroPcm": true,
+  "muteVerified": true,
+  "audioFiles": [
+    "starlight-ambience.2f12df65e9689072.mp3",
+    "starlight.fd7ba2a90495c50e.mp3",
+    "sunshine-ambience.4895a7f5e57b8934.mp3",
+    "sunshine.14ee0e221c4fa7e4.mp3"
+  ],
+  "jsonExportAndImport": true,
+  "reloadedOwned": 1,
+  "errors": []
+}

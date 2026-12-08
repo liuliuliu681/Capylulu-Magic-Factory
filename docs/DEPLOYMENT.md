@@ -1,5 +1,11 @@
 # 静态部署
 
+## 当前在线站点
+
+[在线试玩](https://liuliuliu681.github.io/Capylulu-Magic-Factory/) 的 Pages 发布源为 `gh-pages` 分支根目录。该分支只包含生产构建、`.nojekyll` 和宣传视频页。来源提交及部署验收见 [发布验收](PLAYER_RELEASE_QA.md)。
+
+更新线上游戏时，从明确的源码提交执行 `npm ci` 和 `npm run build -- --release`，在独立的 `gh-pages` 检出更新生产产物，保留 `.nojekyll` 和宣传视频页。先核验产物再推送，等待 Pages 构建成功后进行浏览器复验。
+
 ## 本地生产预览
 
 ```bash
