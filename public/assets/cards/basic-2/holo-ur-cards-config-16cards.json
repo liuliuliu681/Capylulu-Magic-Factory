@@ -1,0 +1,1644 @@
+{
+  "schemaVersion": "2.1.0",
+  "exportedAt": "2026-12-06T01:37:28.603Z",
+  "cardCount": 16,
+  "_agentSpec": {
+    "description": "XR/UR & R 通用 3D 动态立体闪卡配置（着色器无损 UV 统一尺寸 + 6 层独立变换 + 自发光 Bloom + 8 种 3D 粒子 + 前景枝叶摇曳）",
+    "sizeNormalization": {
+      "method": "shader_uv_affine_no_crop",
+      "rule": "切勿在离屏 Canvas 上按 frame 边界物理裁切 sub/emissive/fg 图层（否则主体缩小或位移时边缘会出现竖直断口）。请直接上传完整原图至 WebGL，在片元着色器中用每张卡的 normalization.shaderNormRect [sx, sy, bx, by] 执行 rawUv = canonUv * vec2(sx, sy) + vec2(bx, by) 实现无损统一尺寸对齐。"
+    },
+    "layerTransformFormula": "canonUv = (planeUv - vec2(0.5) - vec2(offsetX, offsetY)) / scale + vec2(0.5); rawUv = canonUv * normRect.xy + normRect.zw",
+    "layers": {
+      "bg": "1_bg 满出血底层背景（深度 dBg = 0.155 * depth）",
+      "sub": "2_sub 主体与道具层（深度 dSub = mix(0.115, 0.018, subZ) * depth）",
+      "frame": "3_frame 顶层金框与文字 UI（同时作为整卡外轮廓 Mask）",
+      "foil": "4_foil 局部流金高光轮廓层",
+      "emissive": "5_emissive 纯黑底/透明底自发光层（经过暗部噪点过滤与 13 点 Soft Bloom，按主体/背景双深度采样）",
+      "fg": "6_fg 可选前景枝叶层（深度 dFg = mix(0.065, 0.004, fgZ) * depth，边缘锚定微风摇曳）"
+    },
+    "particleTypes": {
+      "0": "none",
+      "1": "sakura",
+      "2": "fireworks",
+      "3": "maple",
+      "4": "snow",
+      "5": "osmanthus",
+      "6": "splash",
+      "7": "lantern",
+      "8": "bokeh"
+    },
+    "glowModes": {
+      "0": "steady",
+      "1": "breathe",
+      "2": "flicker",
+      "3": "pulse"
+    }
+  },
+  "global": {
+    "uniformSize": {
+      "enabled": true,
+      "targetAspect": 0.714,
+      "fitMode": "exact",
+      "canonicalSize": {
+        "width": 914,
+        "height": 1280
+      },
+      "safeMarginRatio": 0.022
+    },
+    "cardAspect": 0.714,
+    "cardBackFile": "奶油金线熊徽章卡背.png",
+    "useCustomBack": true,
+    "backTransform": {
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": -0.01
+    }
+  },
+  "cards": [
+    {
+      "index": 1,
+      "id": "card_01",
+      "folderName": "17",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "粉紫霞光与花草丘陵背景-1.png",
+        "sub": "闪耀点赞小熊贴纸-2.png",
+        "frame": "金色可爱卡牌边框“超棒哒”-3.png",
+        "foil": "金色闪耀卡牌边框线稿-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1106,
+          "height": 1422
+        },
+        "detectedContentBox": {
+          "x0": 0.03266,
+          "y0": 0.00391,
+          "x1": 0.96482,
+          "y1": 0.98047
+        },
+        "shaderNormRect": [
+          0.993001,
+          1.021242,
+          0.002243,
+          -0.002808
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.905,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "card_02",
+      "folderName": "18",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "粉彩日出花园背景-1.png",
+        "sub": "萌萌熊兔甜蜜拥抱贴纸-2.png",
+        "frame": "抱抱你金色卡牌边框-3.png",
+        "foil": "金色心愿卡边框装饰-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1087,
+          "height": 1447
+        },
+        "detectedContentBox": {
+          "x0": 0.03377,
+          "y0": 0.00586,
+          "x1": 0.96883,
+          "y1": 0.98242
+        },
+        "shaderNormRect": [
+          0.996095,
+          1.021242,
+          0.003251,
+          -0.004762
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.005,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.915,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1.02,
+            "offsetX": 0.008,
+            "offsetY": 0,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "card_03",
+      "folderName": "19",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "ChatGPT 图像 2026年12月5日 12_30_33-1.png",
+        "sub": "ChatGPT 图像 2026年12月5日 12_30_35-2.png",
+        "frame": "ChatGPT 图像 2026年12月5日 12_30_36-3.png",
+        "foil": "ChatGPT 图像 2026年12月5日 12_30_37-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1136,
+          "height": 1385
+        },
+        "detectedContentBox": {
+          "x0": 0.06429,
+          "y0": 0,
+          "x1": 0.93333,
+          "y1": 0.98438
+        },
+        "shaderNormRect": [
+          0.925769,
+          1.029412,
+          0.035925,
+          -0.006893
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.945,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 0.004,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "card_04",
+      "folderName": "20",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "ChatGPT 图像 2026年12月5日 12_31_12-1.png",
+        "sub": "ChatGPT 图像 2026年12月5日 12_31_15-2.png",
+        "frame": "ChatGPT 图像 2026年12月5日 12_31_17-3.png",
+        "foil": "ChatGPT 图像 2026年12月5日 12_31_19-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1156,
+          "height": 1360
+        },
+        "detectedContentBox": {
+          "x0": 0.05517,
+          "y0": 0,
+          "x1": 0.94483,
+          "y1": 0.99023
+        },
+        "shaderNormRect": [
+          0.947721,
+          1.035539,
+          0.026139,
+          -0.012887
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.025,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.905,
+            "offsetX": -0.014,
+            "offsetY": -0.042,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -0.01,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "card_05",
+      "folderName": "21",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "紫粉梦幻花园背景-1.png",
+        "sub": "期待中的萌熊与闪耀星光-2.png",
+        "frame": "“好期待”金色卡框元素-3.png",
+        "foil": "金色卡牌线稿闪耀叠层-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1112,
+          "height": 1415
+        },
+        "detectedContentBox": {
+          "x0": 0.02985,
+          "y0": 0,
+          "x1": 0.96517,
+          "y1": 0.96484
+        },
+        "shaderNormRect": [
+          0.99637,
+          1.008987,
+          -0.000673,
+          0.013085
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0.01,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "card_06",
+      "folderName": "22",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "粉彩阳光云丘花园-1.png",
+        "sub": "戴耳机听音乐的小熊-2.png",
+        "frame": "鎏金听音乐装饰相框🎵-3.png",
+        "foil": "霓虹金色边框与音符星光线稿-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1139,
+          "height": 1381
+        },
+        "detectedContentBox": {
+          "x0": 0.05687,
+          "y0": 0.00195,
+          "x1": 0.94313,
+          "y1": 0.98633
+        },
+        "shaderNormRect": [
+          0.9441,
+          1.029412,
+          0.02795,
+          -0.008847
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 0.995,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.87,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "card_07",
+      "folderName": "23",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻云朵草坡背景-1.png",
+        "sub": "发呆小熊与星星彩云-2.png",
+        "frame": "金色发呆中卡牌边框-3.png",
+        "foil": "透明金色星辉卡框装饰-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1104,
+          "height": 1424
+        },
+        "detectedContentBox": {
+          "x0": 0.03778,
+          "y0": 0,
+          "x1": 0.96222,
+          "y1": 0.9668
+        },
+        "shaderNormRect": [
+          0.984769,
+          1.011029,
+          0.007615,
+          0.011087
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -0.028,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0.006,
+            "offsetY": -0.01,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": "card_08",
+      "folderName": "24",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "彩虹云朵与书本花园-1.png",
+        "sub": "专注读书的小熊贴纸-2.png",
+        "frame": "认真学金色装饰卡框-3.png",
+        "foil": "金色闪耀卡牌线稿框彩平台-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1095,
+          "height": 1436
+        },
+        "detectedContentBox": {
+          "x0": 0.02308,
+          "y0": 0.00586,
+          "x1": 0.97179,
+          "y1": 0.95508
+        },
+        "shaderNormRect": [
+          1.010639,
+          0.992647,
+          -0.007884,
+          0.023208
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.09,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0.022,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.45,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "card_09",
+      "folderName": "25",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "阳光下的温馨窗景-1.png",
+        "sub": "欢呼跃起的小熊贴纸-2.png",
+        "frame": "“伸懒腰”金色卡牌边框-3.png",
+        "foil": "金色卡牌边框与闪耀装饰叠层-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1132,
+          "height": 1390
+        },
+        "detectedContentBox": {
+          "x0": 0.05036,
+          "y0": 0.00781,
+          "x1": 0.94724,
+          "y1": 0.96094
+        },
+        "shaderNormRect": [
+          0.95542,
+          0.996732,
+          0.021091,
+          0.017259
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.945,
+            "offsetX": -0.004,
+            "offsetY": 0.028,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0.014,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "card_10",
+      "folderName": "26",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻粉色日落花园背景-1.png",
+        "sub": "害羞小熊与粉色爱心-2.png",
+        "frame": "卡通金色好害羞卡牌边框-3.png",
+        "foil": "透明金色卡牌轮廓与心形闪光-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1113,
+          "height": 1414
+        },
+        "detectedContentBox": {
+          "x0": 0.04218,
+          "y0": 0.02344,
+          "x1": 0.95782,
+          "y1": 0.96289
+        },
+        "shaderNormRect": [
+          0.975394,
+          0.982435,
+          0.012303,
+          0.015619
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 0.97,
+            "offsetX": -0.004,
+            "offsetY": -0.02,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "card_11",
+      "folderName": "27",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "粉色云朵晨曦背景-1.png",
+        "sub": "生气小熊与情绪云朵貼紙-2.png",
+        "frame": "金色卡牌边框“ 小生气”-3.png",
+        "foil": "金色光影装饰边框 overlay-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1147,
+          "height": 1372
+        },
+        "detectedContentBox": {
+          "x0": 0.03505,
+          "y0": 0,
+          "x1": 0.96495,
+          "y1": 0.96484
+        },
+        "shaderNormRect": [
+          0.9906,
+          1.008987,
+          0.0047,
+          0.013085
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 0.95,
+            "offsetX": -0.06,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.91,
+            "offsetX": 0.006,
+            "offsetY": 0.028,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 0.97,
+            "offsetX": -0.002,
+            "offsetY": 0.004,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.3,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "card_12",
+      "folderName": "28",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "雨后彩云映花溪-1.png",
+        "sub": "雨天开心小熊贴纸-2.png",
+        "frame": "透明背景金色“下雨啦”卡框-3.png",
+        "foil": "金色雨滴卡牌线稿边框-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1126,
+          "height": 1397
+        },
+        "detectedContentBox": {
+          "x0": 0.03632,
+          "y0": 0.00586,
+          "x1": 0.96126,
+          "y1": 0.96094
+        },
+        "shaderNormRect": [
+          0.985308,
+          0.998775,
+          0.006135,
+          0.017214
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.075,
+            "offsetX": 0,
+            "offsetY": -0.048,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.94,
+            "offsetX": -0.01,
+            "offsetY": 0.01,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "card_13",
+      "folderName": "29",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "粉彩樱花闪耀野餐背景-1.png",
+        "sub": "欢庆礼物熊贴纸-2.png",
+        "frame": "金色庆祝卡牌边框-3.png",
+        "foil": "金色璀璨庆典线稿边框-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1084,
+          "height": 1451
+        },
+        "detectedContentBox": {
+          "x0": 0.03394,
+          "y0": 0.00977,
+          "x1": 0.96606,
+          "y1": 0.96484
+        },
+        "shaderNormRect": [
+          0.992952,
+          0.998775,
+          0.003524,
+          0.013308
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.925,
+            "offsetX": -0.024,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 0.965,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "card_14",
+      "folderName": "30",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻春日花园背景-1.png",
+        "sub": "萌熊抱抱睡猫咪-2.png",
+        "frame": "陪陪你金色卡框-3.png",
+        "foil": "金色圆角卡牌装饰光效叠加-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1096,
+          "height": 1435
+        },
+        "detectedContentBox": {
+          "x0": 0.04092,
+          "y0": 0.00195,
+          "x1": 0.95908,
+          "y1": 0.97656
+        },
+        "shaderNormRect": [
+          0.978085,
+          1.019199,
+          0.010957,
+          0.001143
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.915,
+            "offsetX": 0,
+            "offsetY": -0.014,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "card_15",
+      "folderName": "31",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻花园小径背景-1.png",
+        "sub": "奔跑中的可爱熊角色 sticker-2.png",
+        "frame": "“去玩啦”金色卡牌边框-3.png",
+        "foil": "金色发光卡片线稿装饰_overlay-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1087,
+          "height": 1446
+        },
+        "detectedContentBox": {
+          "x0": 0.04156,
+          "y0": 0.00781,
+          "x1": 0.97403,
+          "y1": 0.94531
+        },
+        "shaderNormRect": [
+          0.993328,
+          0.980392,
+          0.011128,
+          0.033241
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 1.09,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -0.014,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "card_16",
+      "folderName": "32",
+      "rarity": "R",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻晨光云野花境-1.png",
+        "sub": "彩虹泡泡熊熊贴纸-2.png",
+        "frame": "吹泡泡金色装饰卡框-3.png",
+        "foil": "透明金色卡牌边框与闪耀线稿-4.png",
+        "emissive": null,
+        "fg": null
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1096,
+          "height": 1435
+        },
+        "detectedContentBox": {
+          "x0": 0.04348,
+          "y0": 0.00391,
+          "x1": 0.95396,
+          "y1": 0.9707
+        },
+        "shaderNormRect": [
+          0.969912,
+          1.011029,
+          0.013765,
+          0.007181
+        ]
+      },
+      "params": {
+        "layers": {
+          "bg": {
+            "scale": 0.915,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "sub": {
+            "scale": 0.985,
+            "offsetX": -0.012,
+            "offsetY": 0,
+            "visible": true
+          },
+          "frame": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "foil": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "emissive": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          },
+          "fg": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        "depth": 2.4,
+        "subZ": 0.68,
+        "fgZ": 0.9,
+        "shadow": 0.8,
+        "thickness": 0.014,
+        "holo": 0.85,
+        "holoHue": 0,
+        "sparkle": 1.55,
+        "faceProtect": 0.84,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65,
+        "urFx": {
+          "seasonPreset": "",
+          "glowStrength": 0,
+          "glowRadius": 1.15,
+          "glowMode": 1,
+          "glowSpeed": 1,
+          "particleType": 0,
+          "particleDensity": 0.75,
+          "particleSize": 1.05,
+          "particleSpeed": 1,
+          "fgSway": 0.65,
+          "fgSpeed": 1
+        }
+      }
+    }
+  ]
+}

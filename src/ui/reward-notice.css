@@ -1,0 +1,44 @@
+.reward-notice {
+  position: absolute;
+  z-index: 12;
+  top: max(54px, calc(env(safe-area-inset-top) + 46px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92vw;
+  pointer-events: none;
+  opacity: 0;
+  color: #ffdf9a;
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-align: center;
+}
+.reward-notice[data-phase='omen'] {
+  position: fixed;
+  top: 17svh;
+  z-index: 24;
+  font-size: clamp(24px, 4vw, 48px);
+  letter-spacing: .23em;
+}
+.reward-notice::before {
+  content: '';
+  position: absolute;
+  inset: -28px -44px;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #261b32cd 20%, #261b326d 59%, transparent 100%);
+}
+.reward-notice[data-rarity='UR'] span {
+  color: transparent;
+  background: linear-gradient(104deg, #fff2b0, #ffd1e3 43%, #e2deff 74%, #dbfbff);
+  background-clip: text;
+}
+.reward-notice span::before, .reward-notice span::after {
+  content: '✦';
+  color: #ffeaba;
+  font-size: .66em;
+  vertical-align: .13em;
+  text-shadow: 0 0 9px #f5ccff;
+}
+.reward-notice span::before { margin-inline-end: .75em; }
+.reward-notice span::after { margin-inline-start: .65em; }

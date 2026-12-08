@@ -1,0 +1,356 @@
+{
+  "simulated": {
+    "basic": 119761,
+    "collector": 56114,
+    "dream": 24125
+  },
+  "perCard": {
+    "1": 3761,
+    "2": 3789,
+    "3": 3807,
+    "4": 3758,
+    "5": 3738,
+    "6": 3735,
+    "7": 3713,
+    "8": 3761,
+    "9": 3743,
+    "10": 3734,
+    "11": 3667,
+    "12": 3745,
+    "13": 3720,
+    "14": 3708,
+    "15": 3674,
+    "16": 3749,
+    "17": 3364,
+    "18": 3533,
+    "19": 3545,
+    "20": 3533,
+    "21": 3541,
+    "22": 3597,
+    "23": 3492,
+    "24": 3536,
+    "25": 2968,
+    "26": 2932,
+    "27": 2989,
+    "28": 3056,
+    "29": 3054,
+    "30": 2967,
+    "31": 3033,
+    "32": 3126,
+    "33": 3724,
+    "34": 3825,
+    "35": 3795,
+    "36": 3731,
+    "37": 3716,
+    "38": 3708,
+    "39": 3765,
+    "40": 3778,
+    "41": 3841,
+    "42": 3788,
+    "43": 3690,
+    "44": 3744,
+    "45": 3713,
+    "46": 3677,
+    "47": 3774,
+    "48": 3690,
+    "49": 3359,
+    "50": 3540,
+    "51": 3513,
+    "52": 3531,
+    "53": 3506,
+    "54": 3545,
+    "55": 3538,
+    "56": 3441
+  },
+  "results": [
+    {
+      "round": 1,
+      "cards": [
+        1
+      ],
+      "settledMs": 9620,
+      "skipped": false
+    },
+    {
+      "round": 2,
+      "cards": [
+        33
+      ],
+      "settledMs": 9027,
+      "skipped": false
+    },
+    {
+      "round": 3,
+      "cards": [
+        17
+      ],
+      "settledMs": 9054,
+      "skipped": false
+    },
+    {
+      "round": 4,
+      "cards": [
+        25
+      ],
+      "settledMs": 9232,
+      "skipped": false
+    },
+    {
+      "round": 5,
+      "cards": [
+        49
+      ],
+      "settledMs": 9011,
+      "skipped": false
+    },
+    {
+      "round": 6,
+      "cards": [
+        50
+      ],
+      "settledMs": 1667,
+      "skipped": true
+    },
+    {
+      "round": 7,
+      "cards": [
+        51
+      ],
+      "settledMs": 1692,
+      "skipped": true
+    },
+    {
+      "round": 8,
+      "cards": [
+        52
+      ],
+      "settledMs": 1391,
+      "skipped": true
+    },
+    {
+      "round": 9,
+      "cards": [
+        53
+      ],
+      "settledMs": 1693,
+      "skipped": true
+    },
+    {
+      "round": 10,
+      "cards": [
+        54
+      ],
+      "settledMs": 1625,
+      "skipped": true
+    },
+    {
+      "round": 11,
+      "cards": [
+        55
+      ],
+      "settledMs": 1678,
+      "skipped": true
+    },
+    {
+      "round": 12,
+      "cards": [
+        56
+      ],
+      "settledMs": 1645,
+      "skipped": true
+    },
+    {
+      "round": 13,
+      "cards": [
+        34,
+        5,
+        35
+      ],
+      "settledMs": 2501,
+      "skipped": true
+    },
+    {
+      "round": 14,
+      "cards": [
+        36,
+        50,
+        25
+      ],
+      "settledMs": 9615,
+      "skipped": false
+    },
+    {
+      "round": 15,
+      "cards": [
+        49,
+        50,
+        56
+      ],
+      "settledMs": 2786,
+      "skipped": true
+    },
+    {
+      "round": 16,
+      "cards": [
+        25,
+        26,
+        32
+      ],
+      "settledMs": 9677,
+      "skipped": false
+    },
+    {
+      "round": 17,
+      "cards": [
+        37,
+        38,
+        51
+      ],
+      "settledMs": 1557,
+      "skipped": true
+    },
+    {
+      "round": 18,
+      "cards": [
+        39,
+        40,
+        27
+      ],
+      "settledMs": 1547,
+      "skipped": true
+    },
+    {
+      "round": 19,
+      "cards": [
+        41,
+        42,
+        17
+      ],
+      "settledMs": 2045,
+      "skipped": true
+    },
+    {
+      "round": 20,
+      "cards": [
+        43,
+        53,
+        26
+      ],
+      "settledMs": 1556,
+      "skipped": true
+    },
+    {
+      "round": 21,
+      "cards": [
+        44,
+        55,
+        54
+      ],
+      "settledMs": 2047,
+      "skipped": true
+    },
+    {
+      "round": 22,
+      "cards": [
+        45,
+        46,
+        47
+      ],
+      "settledMs": 1519,
+      "skipped": true
+    },
+    {
+      "round": 23,
+      "cards": [
+        48,
+        51,
+        32
+      ],
+      "settledMs": 1702,
+      "skipped": true
+    },
+    {
+      "round": 24,
+      "cards": [
+        49,
+        17,
+        56
+      ],
+      "settledMs": 1681,
+      "skipped": true
+    },
+    {
+      "round": 25,
+      "cards": [
+        25,
+        16,
+        45
+      ],
+      "settledMs": 1573,
+      "skipped": true
+    },
+    {
+      "round": 26,
+      "cards": [
+        2,
+        54,
+        32
+      ],
+      "settledMs": 1574,
+      "skipped": true
+    },
+    {
+      "round": 27,
+      "cards": [
+        38,
+        39,
+        40
+      ],
+      "settledMs": 1583,
+      "skipped": true
+    },
+    {
+      "round": 28,
+      "cards": [
+        26,
+        31,
+        30
+      ],
+      "settledMs": 1515,
+      "skipped": true
+    },
+    {
+      "round": 29,
+      "cards": [
+        50,
+        52,
+        55
+      ],
+      "settledMs": 1555,
+      "skipped": true
+    },
+    {
+      "round": 30,
+      "cards": [
+        42,
+        51,
+        25
+      ],
+      "settledMs": 1613,
+      "skipped": true
+    }
+  ],
+  "performanceMetrics": {
+    "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "existingStartupMs": 10102.5,
+    "dayIdle": {
+      "fps": 233,
+      "p95FrameMs": 4.30000000000291
+    },
+    "nightMixedReveal": {
+      "fps": 111,
+      "p95FrameMs": 16.699999999982538
+    }
+  },
+  "errors": []
+}

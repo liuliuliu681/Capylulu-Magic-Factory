@@ -1,0 +1,721 @@
+{
+  "schemaVersion": "1.2.0",
+  "exportedAt": "2026-12-01T14:45:10.943Z",
+  "cardCount": 16,
+  "_agentSpec": {
+    "description": "3D 立体闪卡多图层参数规范（含统一尺寸去白边锚点，可直接供前端/Three.js/WebGL/Blender Agent 读取复用）",
+    "sizeNormalization": {
+      "rule": "当 global.uniformSize.enabled 为 true 时，必须先使用每张卡的 normalization.detectedContentBox（归一化坐标 0~1，基于 frame 非透明边界检测）将 bg/sub/frame/foil 四个图层按同一仿射变换重采样到统一的 canonicalSize 画布（四周保留 safeMarginRatio 安全边距），保证全套卡牌在屏幕上尺寸完全一致且 4 层零错位。",
+      "fitModeExact": "将 detectedContentBox 完整映射至 [pad, 1-pad]×[pad, 1-pad]，所有卡宽高 100% 相同。",
+      "fitModeHeight": "保持 detectedContentBox 原始可视宽高比，仅将高度对齐至 1-2*pad 并水平居中。"
+    },
+    "layers": {
+      "bg": "底层背景（先径向延伸去透明边，再按 detectedContentBox 统一采样，最后按 bgScale 缩放并用 frame 轮廓 Mask 裁剪）",
+      "sub": "中层主体与互动道具（统一尺寸后再按 subScale、subOffsetX、subOffsetY 变换，阴影和第4层主体轮廓需同步变换）",
+      "frame": "顶层金框与文字 UI（位于 Z=+thickness/2 表层，同时作为整卡外轮廓 Mask）",
+      "foil": "可选第4层流金高光遮罩（靠近 frame 区域锁定表层，靠近 sub 区域跟随主体变换与视差）",
+      "cardBack": "统一卡背图（位于 Z=-thickness/2，水平镜像后按 global.backTransform 缩放和平移）"
+    },
+    "coordinateSystem": {
+      "uvOrigin": "bottom-left (WebGL标准: X向右为正, Y向上为正)",
+      "subTransformFormula": "texUvSub = (uvSubPlane - vec2(0.5) - vec2(subOffsetX, subOffsetY)) / subScale + vec2(0.5)",
+      "backTransformFormula": "backUv = vec2(1.0 - vUv.x, vUv.y); backTexUv = (backUv - vec2(0.5) - vec2(offsetX, offsetY)) / scale + vec2(0.5)",
+      "depthFormula": "dBg = 0.155 * depth; dSub = mix(0.115, 0.014, subZ) * depth",
+      "faceProtection": "主体非金框区域承受的光效比例 = 1.0 - faceProtect"
+    }
+  },
+  "global": {
+    "uniformSize": {
+      "enabled": true,
+      "targetAspect": 0.74,
+      "fitMode": "exact",
+      "canonicalSize": {
+        "width": 947,
+        "height": 1280
+      },
+      "safeMarginRatio": 0.022
+    },
+    "cardAspect": 0.74,
+    "cardBackFile": "奶油金线熊徽章卡背.png",
+    "useCustomBack": true,
+    "backTransform": {
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": -0.01
+    }
+  },
+  "cards": [
+    {
+      "index": 1,
+      "id": "card_01",
+      "folderName": "1",
+      "tuned": true,
+      "files": {
+        "bg": "ChatGPT 图像 2026年12月1日 14_03_10-1.png",
+        "sub": "ChatGPT 图像 2026年12月1日 14_03_12-2.png",
+        "frame": "ChatGPT 图像 2026年12月1日 14_03_13-3.png",
+        "foil": "ChatGPT 图像 2026年12月1日 14_03_14-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1124,
+          "height": 1399
+        },
+        "detectedContentBox": {
+          "x0": 0.06083,
+          "y0": 0.02344,
+          "x1": 0.93674,
+          "y1": 0.96289
+        }
+      },
+      "params": {
+        "subScale": 1.02,
+        "subOffsetX": 0,
+        "subOffsetY": 0,
+        "bgScale": 1.04,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 2,
+      "id": "card_02",
+      "folderName": "2",
+      "tuned": true,
+      "files": {
+        "bg": "ChatGPT 图像 2026年12月1日 15_38_38-1.png",
+        "sub": "ChatGPT 图像 2026年12月1日 15_38_39-2.png",
+        "frame": "ChatGPT 图像 2026年12月1日 15_38_41-3.png",
+        "foil": "ChatGPT 图像 2026年12月1日 15_38_42-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1132,
+          "height": 1390
+        },
+        "detectedContentBox": {
+          "x0": 0.05276,
+          "y0": 0,
+          "x1": 0.94964,
+          "y1": 0.97852
+        }
+      },
+      "params": {
+        "subScale": 1.05,
+        "subOffsetX": -0.005,
+        "subOffsetY": 0,
+        "bgScale": 1,
+        "depth": 1.9,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 3,
+      "id": "card_03",
+      "folderName": "3",
+      "tuned": true,
+      "files": {
+        "bg": "甜甜冰淇淋梦幻背景-1.png",
+        "sub": "冰淇淋熊熊贴纸-2.png",
+        "frame": "甜甜冰淇淋装饰卡框-3.png",
+        "foil": "金色闪耀熊主题装饰边框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1102,
+          "height": 1427
+        },
+        "detectedContentBox": {
+          "x0": 0.02532,
+          "y0": 0.00391,
+          "x1": 0.97468,
+          "y1": 0.9707
+        }
+      },
+      "params": {
+        "subScale": 1.03,
+        "subOffsetX": 0,
+        "subOffsetY": 0,
+        "bgScale": 1.05,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 4,
+      "id": "card_04",
+      "folderName": "4",
+      "tuned": true,
+      "files": {
+        "bg": "无框星夜灯影与棋盘地面.png",
+        "sub": "电视旁的开心小熊-2.png",
+        "frame": "透明背景上的金蓝华丽电视卡框 UI-3.png",
+        "foil": "金色华丽装饰边框叠加-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1118,
+          "height": 1407
+        },
+        "detectedContentBox": {
+          "x0": 0.04177,
+          "y0": 0.00781,
+          "x1": 0.95823,
+          "y1": 0.96875
+        }
+      },
+      "params": {
+        "subScale": 1,
+        "subOffsetX": 0.01,
+        "subOffsetY": 0,
+        "bgScale": 1.07,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 5,
+      "id": "card_05",
+      "folderName": "5",
+      "tuned": true,
+      "files": {
+        "bg": "ChatGPT 图像 2026年12月1日 16_10_14-1.png",
+        "sub": "ChatGPT 图像 2026年12月1日 16_10_16-2.png",
+        "frame": "ChatGPT 图像 2026年12月1日 16_10_17-3.png",
+        "foil": "ChatGPT 图像 2026年12月1日 16_10_18-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1091,
+          "height": 1442
+        },
+        "detectedContentBox": {
+          "x0": 0.01809,
+          "y0": 0,
+          "x1": 0.98191,
+          "y1": 0.9707
+        }
+      },
+      "params": {
+        "subScale": 1,
+        "subOffsetX": 0,
+        "subOffsetY": -0.015,
+        "bgScale": 1,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 6,
+      "id": "card_06",
+      "folderName": "6",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻花园草地背景-1.png",
+        "sub": "挥手的可爱小熊贴纸-2.png",
+        "frame": "透明背景金色“打招呼”装饰边框-3.png",
+        "foil": "透明金色卡牌边框与闪耀线稿-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1131,
+          "height": 1391
+        },
+        "detectedContentBox": {
+          "x0": 0.04808,
+          "y0": 0,
+          "x1": 0.94952,
+          "y1": 0.97461
+        }
+      },
+      "params": {
+        "subScale": 1,
+        "subOffsetX": 0.025,
+        "subOffsetY": 0.02,
+        "bgScale": 1.01,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 7,
+      "id": "card_07",
+      "folderName": "7",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻云海日出背景-1.png",
+        "sub": "向前冲的活力小熊-2.png",
+        "frame": "透明背景金色“向前冲”边框-3.png",
+        "foil": "透明金色装饰线稿卡片-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1108,
+          "height": 1419
+        },
+        "detectedContentBox": {
+          "x0": 0.0425,
+          "y0": 0.01563,
+          "x1": 0.9575,
+          "y1": 0.94922
+        }
+      },
+      "params": {
+        "subScale": 1.01,
+        "subOffsetX": 0,
+        "subOffsetY": 0,
+        "bgScale": 1,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 8,
+      "id": "card_08",
+      "folderName": "8",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻星空云海背景-1.png",
+        "sub": "打瞌睡的小熊贴纸-2.png",
+        "frame": "透明背景金紫“打瞌睡”卡牌边框-3.png",
+        "foil": "透明金色星月睡眠装饰框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1127,
+          "height": 1396
+        },
+        "detectedContentBox": {
+          "x0": 0.046,
+          "y0": 0.01367,
+          "x1": 0.94915,
+          "y1": 0.94531
+        }
+      },
+      "params": {
+        "subScale": 0.95,
+        "subOffsetX": 0,
+        "subOffsetY": 0.01,
+        "bgScale": 1,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 9,
+      "id": "card_09",
+      "folderName": "9",
+      "tuned": true,
+      "files": {
+        "bg": "ChatGPT 图像 2026年12月1日 16_30_45-1.png",
+        "sub": "ChatGPT 图像 2026年12月1日 16_30_46-2.png",
+        "frame": "ChatGPT 图像 2026年12月1日 16_30_47-3.png",
+        "foil": "ChatGPT 图像 2026年12月1日 16_30_47-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1141,
+          "height": 1379
+        },
+        "detectedContentBox": {
+          "x0": 0.06604,
+          "y0": 0.01953,
+          "x1": 0.95047,
+          "y1": 0.95313
+        }
+      },
+      "params": {
+        "subScale": 1.02,
+        "subOffsetX": 0,
+        "subOffsetY": 0,
+        "bgScale": 1.03,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 10,
+      "id": "card_10",
+      "folderName": "10",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻云端星光背景-1.png",
+        "sub": "小熊惊讶贴纸-2.png",
+        "frame": "小惊讶金色卡牌边框-3.png",
+        "foil": "小惊讶金色闪耀线稿框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1083,
+          "height": 1453
+        },
+        "detectedContentBox": {
+          "x0": 0.01309,
+          "y0": 0.01172,
+          "x1": 0.98429,
+          "y1": 0.97461
+        }
+      },
+      "params": {
+        "subScale": 1.06,
+        "subOffsetX": -0.015,
+        "subOffsetY": -0.01,
+        "bgScale": 1.03,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 11,
+      "id": "card_11",
+      "folderName": "11",
+      "tuned": true,
+      "files": {
+        "bg": "ChatGPT 图像 2026年12月1日 16_47_34-1.png",
+        "sub": "ChatGPT 图像 2026年12月1日 16_47_36-2.png",
+        "frame": "ChatGPT 图像 2026年12月1日 16_47_37-3.png",
+        "foil": "ChatGPT 图像 2026年12月1日 16_47_38-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1120,
+          "height": 1405
+        },
+        "detectedContentBox": {
+          "x0": 0.04657,
+          "y0": 0.01172,
+          "x1": 0.97059,
+          "y1": 0.95508
+        }
+      },
+      "params": {
+        "subScale": 1.07,
+        "subOffsetX": 0,
+        "subOffsetY": -0.025,
+        "bgScale": 1,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 12,
+      "id": "card_12",
+      "folderName": "12",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻云朵星光草坡背景-1.png",
+        "sub": "思考中的橙色小熊贴纸-2.png",
+        "frame": "金色“在想什么”卡片框-3.png",
+        "foil": "热金光线与星芒装饰透明图层-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1102,
+          "height": 1427
+        },
+        "detectedContentBox": {
+          "x0": 0.04051,
+          "y0": 0.01172,
+          "x1": 0.95696,
+          "y1": 0.9668
+        }
+      },
+      "params": {
+        "subScale": 0.93,
+        "subOffsetX": 0,
+        "subOffsetY": 0,
+        "bgScale": 1,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 13,
+      "id": "card_13",
+      "folderName": "13",
+      "tuned": true,
+      "files": {
+        "bg": "ChatGPT 图像 2026年12月1日 16_51_13-1.png",
+        "sub": "ChatGPT 图像 2026年12月1日 16_51_15-2.png",
+        "frame": "ChatGPT 图像 2026年12月1日 16_51_16-3.png",
+        "foil": "ChatGPT 图像 2026年12月1日 16_51_17-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1181,
+          "height": 1332
+        },
+        "detectedContentBox": {
+          "x0": 0.08811,
+          "y0": 0.01172,
+          "x1": 0.90969,
+          "y1": 0.95117
+        }
+      },
+      "params": {
+        "subScale": 0.82,
+        "subOffsetX": 0,
+        "subOffsetY": 0.035,
+        "bgScale": 1,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 14,
+      "id": "card_14",
+      "folderName": "14",
+      "tuned": true,
+      "files": {
+        "bg": "粉彩星云云海花草背景-1.png",
+        "sub": "欢快跳跃的小熊与音符星光-2.png",
+        "frame": "透明金色华丽卡牌边框-3.png",
+        "foil": "透明金色音乐星光边框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1091,
+          "height": 1442
+        },
+        "detectedContentBox": {
+          "x0": 0.03618,
+          "y0": 0.01367,
+          "x1": 0.96382,
+          "y1": 0.97852
+        }
+      },
+      "params": {
+        "subScale": 1.01,
+        "subOffsetX": 0,
+        "subOffsetY": -0.04,
+        "bgScale": 1,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 15,
+      "id": "card_15",
+      "folderName": "15",
+      "tuned": true,
+      "files": {
+        "bg": "粉色格纹云朵背景-1.png",
+        "sub": "可爱小熊抱云朵贴纸-2.png",
+        "frame": "透明金色好满足卡框-3.png",
+        "foil": "透明金色爱心爪印卡框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1081,
+          "height": 1455
+        },
+        "detectedContentBox": {
+          "x0": 0.02895,
+          "y0": 0.00977,
+          "x1": 0.97105,
+          "y1": 0.97852
+        }
+      },
+      "params": {
+        "subScale": 1.02,
+        "subOffsetX": -0.025,
+        "subOffsetY": -0.02,
+        "bgScale": 1.04,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 16,
+      "id": "card_16",
+      "folderName": "16",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻粉色云朵闪耀背景-1.png",
+        "sub": "眨眼送心的小熊貼紙-2.png",
+        "frame": "送个爱心·金粉爱心卡框-3.png",
+        "foil": "金色爱心星光装饰框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1092,
+          "height": 1440
+        },
+        "detectedContentBox": {
+          "x0": 0.03608,
+          "y0": 0.01758,
+          "x1": 0.95619,
+          "y1": 0.97266
+        }
+      },
+      "params": {
+        "subScale": 0.91,
+        "subOffsetX": 0,
+        "subOffsetY": 0,
+        "bgScale": 1.02,
+        "depth": 1.5,
+        "subZ": 0.7,
+        "shadow": 0.55,
+        "thickness": 0.01,
+        "holo": 0.55,
+        "holoHue": 0,
+        "sparkle": 0.65,
+        "faceProtect": 0.72,
+        "useFoil": true,
+        "foilStr": 0.85,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"tier": "basic", "filename": "holo-cards-config-16cards.json", "namespace": "", "sourceDir": "", "sourceFirst": 1, "first": 1, "count": 16, "wave": 1, "renderSchema": "v1"},
+  {"tier": "collector", "filename": "holo-cards-config-8cards.json", "namespace": "", "sourceDir": "高级", "sourceFirst": 17, "first": 17, "count": 8, "wave": 1, "renderSchema": "v1"},
+  {"tier": "dream", "filename": "holo-ur-cards-config-8cards.json", "namespace": "", "sourceDir": "幻梦秘藏", "sourceFirst": 25, "first": 25, "count": 8, "wave": 1, "renderSchema": "v2"},
+  {"tier": "basic", "filename": "holo-ur-cards-config-16cards.json", "namespace": "basic-2", "sourceDir": "普通", "sourceFirst": 17, "first": 33, "count": 16, "wave": 2, "renderSchema": "v2"},
+  {"tier": "collector", "filename": "holo-ur-cards-config-8cards (1).json", "namespace": "collector-2", "sourceDir": "高级/二弹", "sourceFirst": 1, "first": 49, "count": 8, "wave": 2, "renderSchema": "v2"}
+]

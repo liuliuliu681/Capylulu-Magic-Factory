@@ -1,0 +1,422 @@
+.reward-starlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.starlight-shell {
+  position: absolute;
+  inset: 0 auto auto 0;
+  visibility: hidden;
+  isolation: isolate;
+}
+.is-settled.is-spread .starlight-shell { will-change: transform; }
+
+.reward-spread-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1180px, 96vw);
+  height: min(69vh, 66vw);
+  transform: translate(-50%, -49%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(ellipse at 50% 48%, #ffd1ae4f, #dc90ad33 39%, transparent 70%);
+}
+
+.reward-spread-stage.has-collector {
+  background: radial-gradient(ellipse at 20% 53%, #ffb6be65, transparent 57%),
+    radial-gradient(ellipse at 49% 53%, #ffdc9e5c, transparent 64%),
+    radial-gradient(ellipse at 80% 51%, #abd8ff65, transparent 57%);
+  mask-image: radial-gradient(ellipse closest-side, #000 40%, transparent 100%);
+}
+
+.reward-spread-inlay {
+  position: absolute;
+  inset: 21% 1% 3%;
+  border-bottom: 1px solid #ffe7b7cc;
+  border-radius: 50%;
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 81%, transparent);
+  box-shadow: 0 14px 24px -16px #ffdfb5c9, inset 0 -14px 28px -20px #fff3b5c9;
+}
+.has-collector .reward-spread-inlay { border-color: #fff3c9; box-shadow: 0 13px 26px -14px #e6b7ff, inset 0 -12px 28px -23px #9af2ff; }
+.reward-spread-lights {
+  position: absolute;
+  inset: 7% 8% 9%;
+  background: radial-gradient(circle at 9% 53%, #ffdc9d9e, transparent 2%),
+    radial-gradient(circle at 36% 58%, #ffc3ef99, transparent 2.7%),
+    radial-gradient(circle at 64% 54%, #c2e9ff8a, transparent 2.4%),
+    radial-gradient(circle at 91% 60%, #ffddba98, transparent 2.8%);
+  filter: blur(3px);
+  animation: reward-nebula 7s ease-in-out infinite alternate;
+}
+
+.reward-slot-footlight {
+  position: absolute;
+  left: -19%;
+  right: -19%;
+  top: 83%;
+  height: 37%;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 53%, #ffe5afad 0%, #ffd38469 27%, #fcb47530 43%, transparent 71%);
+  mask-image: radial-gradient(ellipse closest-side, #000 38%, #000b 66%, transparent);
+}
+.is-collector .reward-slot-footlight {
+  left: -35%;
+  right: -35%;
+  background: radial-gradient(ellipse at 50% 53%, #fff3bde0 0%, #ffb7679e 25%, #fc93d458 43%, transparent 70%),
+    radial-gradient(ellipse at 66% 44%, #bae7ffa5 0%, transparent 66%);
+}
+
+.collector-halo {
+  position: absolute;
+  inset: -31% -63%;
+  background:
+    radial-gradient(ellipse at center, #fff7cfaa 14%, color-mix(in srgb, var(--card-color) 61%, transparent) 33%, transparent 62%),
+    radial-gradient(ellipse at 35% 67%, #ffb4777f 5%, transparent 54%),
+    radial-gradient(ellipse at 69% 46%, #b998fb9e 2%, transparent 54%);
+  mask-image: radial-gradient(ellipse closest-side, #000 42%, transparent 100%);
+  animation: collector-breathe 5.4s ease-in-out infinite alternate;
+}
+.collector-rays {
+  position: absolute;
+  inset: -21% -58%;
+  transform: rotate(-12deg);
+  background: repeating-conic-gradient(from -10deg, transparent 0deg 11deg, #ffd5a800 13deg,
+    #ffeebc5c 16deg, #c8dfff50 18deg, transparent 23deg 30deg);
+  mask-image: radial-gradient(ellipse closest-side, transparent 20%, #000b 41%, #0006 67%, transparent 100%);
+  animation: collector-ray-drift 13s ease-in-out infinite alternate;
+}
+.collector-orbit {
+  position: absolute;
+  z-index: 1;
+  inset: 8% -29%;
+  transform: rotate(-17deg);
+}
+.collector-orbit::before, .collector-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 12% 1%;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: linear-gradient(122deg, #ffe6ad64 6%, #fff3bfd4 20%, transparent 32%, #a6edffb3 57%, #e2adffb8 69%, transparent 88%) border-box;
+  mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.collector-orbit::after { inset: 16% 5%; transform: rotate(11deg); opacity: .6; }
+.collector-orbit-bead {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff4ca;
+  box-shadow: 0 0 7px 2px #ffcc81b2;
+  offset-path: ellipse(49% 38%);
+  animation: collector-circuit 11s linear infinite;
+}
+.collector-orbit-bead + .collector-orbit-bead {
+  width: 4px; height: 4px;
+  background: #d3f5ff;
+  box-shadow: 0 0 7px 2px #9de0ffa4;
+  offset-path: ellipse(45% 34%);
+  animation: collector-circuit 15s linear -9s infinite reverse;
+}
+.collector-edge {
+  position: absolute;
+  z-index: 2;
+  inset: 1.45% 2.15%;
+  transform: perspective(var(--frame-depth, 1000px)) var(--frame-rotation, rotateY(0rad));
+}
+.collector-edge-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 5% / 4%;
+  padding: clamp(1px, .12vw, 2px);
+  background: linear-gradient(132deg, #fff4b3, #fcd29c 22%, #f0a9e6 38%, #cbdaff 53%, #b9f4f4 64%, #fff4b6 80%, #ffb45d);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: collector-breathe 3.9s ease-in-out infinite alternate;
+}
+.collector-edge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #fff2be7f;
+  border-radius: 5% / 4%;
+  box-shadow: 0 0 9px #ffcea3bf, 0 0 16px #e1adffa5, inset 0 0 4px #f7f7cc70;
+  animation: collector-edge-light 4.4s ease-in-out infinite alternate;
+}
+.collector-edge-glint {
+  position: absolute;
+  width: 9%;
+  max-width: 36px;
+  height: 4px;
+  border-radius: 70%;
+  background: radial-gradient(ellipse, #fff 0%, #fff8bc 25%, #ffb5da94 51%, transparent 71%);
+  box-shadow: 0 0 12px #fff1b7;
+  offset-path: inset(0 round 5% / 4%);
+  animation: collector-circuit 5.3s linear infinite;
+}
+.collector-edge-glint + .collector-edge-glint { animation-delay: -2.4s; opacity: .67; }
+.collector-edge.matches-card {
+  inset: 0;
+  filter: drop-shadow(0 0 4px #ffd997cb) drop-shadow(0 0 10px #f2b6f393);
+}
+.collector-edge.matches-card::after, .collector-edge.matches-card .collector-edge-glint { display: none; }
+.matches-card .collector-edge-ring {
+  inset: 0;
+  border-radius: 0;
+  padding: 0;
+  mask: var(--silhouette) center / 100% 100% no-repeat;
+  background: none;
+}
+.matches-card .collector-edge-ring::before {
+  content: '';
+  position: absolute;
+  width: 190%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  background: conic-gradient(#fffde1 0deg, #ffe0a6 35deg, #ffc28c 90deg,
+    #fcc8f7 149deg, #b2f6ff 232deg, #ffdfac 305deg, #fffde1 360deg);
+  animation: collector-perimeter 6.8s linear infinite;
+}
+.is-previewing .collector-edge.matches-card { filter: drop-shadow(0 0 6px #fff0acd9) drop-shadow(0 0 13px #f1b1f6aa); }
+.starlight-shell.is-previewing .reward-slot-footlight { filter: brightness(1.18); }
+.reward-card-hit.is-previewing .reward-card-label { background: #573956; }
+@keyframes collector-perimeter {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.collector-reveal-wave {
+  position: absolute;
+  inset: 5% -8%;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, #ffe9ac, #ff9ccc 23%, #bea8ff00 39%, #a6f5ff 60%, #fff3aebe 80%, transparent 91%, #ffe9ac);
+  padding: 2.5px;
+  opacity: 0;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.is-collector.is-revealing .collector-reveal-wave { animation: collector-wave 820ms cubic-bezier(.15,.66,.38,1) both; }
+.collector-reveal-wave.is-echo { inset: 11% -4%; background: conic-gradient(from 150deg, #affaff, #ffdcae 36%, #ec9ef8 66%, transparent 88%, #affaff); }
+.is-collector.is-revealing .collector-reveal-wave.is-echo { animation-delay: 94ms; animation-duration: 860ms; }
+.is-collector.is-revealing .collector-halo { animation: collector-backburst 850ms cubic-bezier(.23,.68,.42,1) both, collector-breathe 5.4s ease-in-out 850ms infinite alternate; }
+
+@keyframes collector-breathe { from { opacity: .72; } to { opacity: 1; } }
+@keyframes collector-edge-light { from { opacity: .48; } to { opacity: .95; } }
+@keyframes collector-ray-drift { from { opacity: .5; transform: rotate(-16deg); } to { opacity: .9; transform: rotate(4deg); } }
+@keyframes collector-circuit { to { offset-distance: 100%; } }
+@keyframes collector-wave {
+  0% { opacity: .36; transform: scale(.68); }
+  19% { opacity: .90; }
+  100% { opacity: 0; transform: scale(1.58); }
+}
+@keyframes collector-backburst {
+  0% { transform: scale(.94); }
+  23% { transform: scale(1.31); }
+  100% { transform: scale(1); }
+}
+
+.reward-rise-route { position: absolute; inset: 0; z-index: 2; }
+.reward-rise-route span {
+  position: absolute;
+  transform-origin: 0 50%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--route-color), #fff7c7);
+  box-shadow: 0 0 5px 1px var(--route-color);
+  opacity: 0;
+}
+.reward-rise-route .route-knot::before {
+  content: '';
+  position: absolute;
+  top: -2.5px;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle, #fff9d9, var(--route-color));
+  clip-path: polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);
+}
+
+.starlight-shell::before, .starlight-shell::after {
+  content: '';
+  position: absolute;
+  inset: -32% -58%;
+  background:
+    radial-gradient(ellipse at 50% 57%, color-mix(in srgb, var(--card-color) 50%, transparent), transparent 61%),
+    radial-gradient(ellipse at 55% 80%, #ffc27f77, transparent 49%);
+  animation: reward-nebula 9s ease-in-out infinite alternate;
+  mask-image: radial-gradient(ellipse closest-side, #000 39%, #000d 63%, transparent 100%);
+}
+
+.starlight-shell::after {
+  inset: -19% -38%;
+  background:
+    radial-gradient(ellipse at 20% 34%, #ffc2838c, transparent 42%),
+    radial-gradient(ellipse at 73% 77%, #9ec4ff69, transparent 35%),
+    radial-gradient(ellipse at 87% 29%, #ffb7e755, transparent 43%);
+  animation-duration: 13s;
+  animation-direction: alternate-reverse;
+}
+
+.reward-starlight .is-collector::before {
+  inset: -35% -67%;
+  background:
+    radial-gradient(ellipse at 44% 59%, color-mix(in srgb, var(--card-color) 60%, transparent), transparent 65%),
+    radial-gradient(ellipse at 81% 41%, #a5f4ff8a, transparent 45%),
+    radial-gradient(ellipse at 29% 67%, #e397ed8b, transparent 42%),
+    radial-gradient(ellipse at 50% 80%, #ffdc86a0, transparent 52%);
+}
+
+.starlight-spark, .starlight-flare i {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  color: var(--tint);
+  background: radial-gradient(circle, #fff9ec 12%, var(--tint) 41%, transparent 70%);
+  filter: drop-shadow(0 0 4px var(--tint));
+  animation: reward-spark var(--period) ease-in-out var(--offset) infinite;
+}
+
+.spark-pin, .spark-cross, .starlight-flare i {
+  background: radial-gradient(circle, white, var(--tint) 47%, transparent 85%);
+  clip-path: polygon(50% 0, 58% 40%, 100% 50%, 58% 60%, 50% 100%, 42% 60%, 0 50%, 42% 40%);
+}
+.spark-pin { width: calc(var(--size) * 1.25); height: calc(var(--size) * 1.65); }
+.starlight-spark.is-near { z-index: 2; filter: drop-shadow(0 0 6px var(--tint)); }
+.is-collector .spark-pin { height: calc(var(--size) * 1.8); }
+.spark-cross { clip-path: polygon(43% 0,57% 0,57% 40%,100% 44%,100% 56%,57% 60%,57% 100%,43% 100%,43% 60%,0 56%,0 44%,43% 40%); }
+.spark-star {
+  background: linear-gradient(145deg, white, var(--tint));
+  clip-path: polygon(50% 0, 62% 33%, 99% 37%, 71% 61%, 81% 100%, 50% 78%, 19% 100%, 29% 61%, 1% 37%, 38% 33%);
+}
+.spark-crystal, .flight-spark.is-crystal {
+  background: linear-gradient(150deg, #fff7ce, var(--tint, #f4afff) 55%, #c1f6ff);
+  clip-path: polygon(50% 0, 93% 45%, 50% 100%, 8% 48%);
+}
+.spark-pearl {
+  width: calc(var(--size) * 2.4);
+  height: calc(var(--size) * 2.4);
+  filter: blur(4px);
+}
+.spark-ribbon {
+  width: calc(var(--size) * 3);
+  height: calc(var(--size) * 0.27);
+  background: linear-gradient(90deg, transparent, var(--tint), white, transparent);
+}
+.spark-bubble {
+  border: 1px solid #ddfcffaa;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 29%, #fff, #aff4ff4d 28%, #c2aaff20 49%, #ffbff6b0);
+}
+.spark-note { background: none; font: 700 13px Georgia, serif; }
+.starlight-flare { position: absolute; inset: -4%; opacity: 0; border: 1px solid #fff7cf; border-radius: 8%; }
+.starlight-flare i {
+  left: calc(50% + var(--fx));
+  top: calc(50% + var(--fy));
+  width: 17px;
+  height: 22px;
+  animation: none;
+}
+.is-revealing .starlight-flare { animation: reward-foil-edge 670ms ease-out both; }
+.is-revealing .starlight-flare i { animation: reward-face-stars var(--duration) cubic-bezier(.11,.44,.29,1) var(--start) both; }
+.starlight-flare .is-fine { width: 7px; height: 11px; }
+.starlight-flare .is-crystal { clip-path: polygon(50% 0, 86% 42%, 50% 100%, 17% 44%); width: 9px; height: 17px; }
+.starlight-flare .is-pearl { border-radius: 50%; clip-path: none; width: 7px; height: 7px; }
+.starlight-flare .is-petal { border-radius: 44%; clip-path: none; width: 6px; height: 12px; }
+.is-collector .starlight-flare {
+  border: 0;
+}
+.is-collector .starlight-flare .is-large { width: 21px; height: 33px; }
+
+@keyframes reward-nebula { from { opacity: 0.56; transform: scale(0.92); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes reward-spark {
+  0%, 100% { opacity: 0.10; transform: translate(-50%, -50%) scale(0.62); }
+  43% { opacity: 0.94; transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(1.08); }
+  76% { opacity: 0.46; transform: translate(calc(var(--dx) * .72), calc(var(--dy) * 1.2)) scale(0.74); }
+}
+@keyframes reward-foil-edge {
+  0% { opacity: 0; transform: scale(.93); }
+  28% { opacity: .9; }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+@keyframes reward-face-stars {
+  0% { opacity: 0; transform: scale(.4); }
+  30% { opacity: 1; transform: translate(calc(var(--burst-x) * .64), calc(var(--burst-y) * .64)) rotate(var(--angle)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--burst-x), calc(var(--burst-y) + var(--fall))) rotate(calc(var(--angle) + 65deg)) scale(.45); }
+}
+.card-overlay.is-depositing .starlight-shell { transition: none; }
+.card-overlay.is-returning { transition: none; pointer-events: none; }
+.reward-confirmation {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: max(17%, 100px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 10px 19px;
+  color: #fff4d1;
+  background: #4a3644ef;
+  border: 1px solid #ffe4a4b8;
+  border-radius: 30px;
+  box-shadow: 0 8px 28px #23153856;
+  opacity: 0;
+  transition: opacity .18s ease;
+  pointer-events: none;
+}
+.has-confirmation .reward-confirmation { opacity: 1; }
+.flight-spark.is-thread { height: 2px; transform-origin: 0 50%; }
+.flight-spark.is-flight-halo { opacity: 0; background: radial-gradient(circle, #ffe6a6a0, transparent 65%); }
+.is-collector-flight .flight-spark.is-thread { background: linear-gradient(90deg, #ffefaf65, #ffe6b2 40%, #efb6f6 67%, #b0efff); }
+.is-collector-flight .flight-spark.is-star { background: #fff3c8; }
+.is-collector-flight .flight-spark.is-flight-halo { background: radial-gradient(circle, #ffedba 2%, #ed9aff55 24%, #a4e8ff3d 40%, transparent 69%); }
+#btn-collection.reward-arrival-collector::after { content: '✦ ✧ ✦ ✧ ✦'; color: #fff1d7; text-shadow: -8px 1px 9px #ff9dde, 8px 1px 9px #99e7ff; }
+
+.is-reduced-motion .starlight-shell::before, .is-reduced-motion .starlight-shell::after,
+.is-reduced-motion .starlight-spark {
+  animation: none;
+  opacity: .44;
+}
+.is-reduced-flash .reward-starlight { opacity: .45; }
+.is-reduced-flash .starlight-flare,
+.is-reduced-motion .starlight-flare,
+.is-reduced-flash .collector-reveal-wave,
+.is-reduced-motion .collector-reveal-wave { display: none; }
+.is-reduced-motion .collector-halo, .is-reduced-motion .collector-rays, .is-reduced-motion .collector-edge-ring,
+.is-reduced-motion .collector-edge::after, .is-reduced-motion .collector-edge-glint,
+.is-reduced-motion .matches-card .collector-edge-ring::before,
+.is-reduced-motion .collector-orbit-bead, .is-reduced-motion .reward-spread-lights,
+.is-reduced-flash .collector-halo, .is-reduced-flash .collector-edge::after {
+  animation: none;
+}
+.is-reduced-motion .matches-card .collector-edge-ring::before {
+  transform: translate(-50%, -50%);
+}
+.is-reduced-flash .reward-rise-route { opacity: .45; }
+.is-reduced-flash .reward-flight-trail { opacity: .45; }
+.reduced-flash #btn-collection.reward-arrival::after,
+.reduced-motion #btn-collection.reward-arrival::after { display: none; }
+.reduced-motion #btn-collection.reward-arrival { animation: none; }
+.collection-series-heading {
+  grid-column: 1 / -1;
+  margin: 7px 0 1px;
+  color: #765052;
+  font-size: .92rem;
+}
+.collection-tile[data-tier="collector"] .collection-thumb-wrap {
+  outline: 1px solid #cbaef0;
+  box-shadow: 0 0 15px #ba91ea57, inset 0 0 10px #f7d88c4f;
+}
+@media (max-width: 600px) {
+  .reward-spread-stage { height: 54vw; }
+  .collector-orbit { inset-inline: -23%; }
+  .is-spread .collector-rays { inset-inline: -26%; }
+  .starlight-spark.is-extra { display: none; }
+  .is-spread .starlight-spark:nth-of-type(3n) { display: none; }
+}

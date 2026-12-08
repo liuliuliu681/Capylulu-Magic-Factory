@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.2.0",
+  "exportedAt": "2026-12-02T07:43:31.174Z",
+  "cardCount": 8,
+  "_agentSpec": {
+    "description": "3D 立体闪卡多图层参数规范（含统一尺寸去白边锚点，可直接供前端/Three.js/WebGL/Blender Agent 读取复用）",
+    "sizeNormalization": {
+      "rule": "当 global.uniformSize.enabled 为 true 时，必须先使用每张卡的 normalization.detectedContentBox（归一化坐标 0~1，基于 frame 非透明边界检测）将 bg/sub/frame/foil 四个图层按同一仿射变换重采样到统一的 canonicalSize 画布（四周保留 safeMarginRatio 安全边距），保证全套卡牌在屏幕上尺寸完全一致且 4 层零错位。",
+      "fitModeExact": "将 detectedContentBox 完整映射至 [pad, 1-pad]×[pad, 1-pad]，所有卡宽高 100% 相同。",
+      "fitModeHeight": "保持 detectedContentBox 原始可视宽高比，仅将高度对齐至 1-2*pad 并水平居中。"
+    },
+    "layers": {
+      "bg": "底层背景（先径向延伸去透明边，再按 detectedContentBox 统一采样，最后按 bgScale 缩放并用 frame 轮廓 Mask 裁剪）",
+      "sub": "中层主体与互动道具（统一尺寸后再按 subScale、subOffsetX、subOffsetY 变换，阴影和第4层主体轮廓需同步变换）",
+      "frame": "顶层金框与文字 UI（位于 Z=+thickness/2 表层，同时作为整卡外轮廓 Mask）",
+      "foil": "可选第4层流金高光遮罩（靠近 frame 区域锁定表层，靠近 sub 区域跟随主体变换与视差）",
+      "cardBack": "统一卡背图（位于 Z=-thickness/2，水平镜像后按 global.backTransform 缩放和平移）"
+    },
+    "coordinateSystem": {
+      "uvOrigin": "bottom-left (WebGL标准: X向右为正, Y向上为正)",
+      "subTransformFormula": "texUvSub = (uvSubPlane - vec2(0.5) - vec2(subOffsetX, subOffsetY)) / subScale + vec2(0.5)",
+      "backTransformFormula": "backUv = vec2(1.0 - vUv.x, vUv.y); backTexUv = (backUv - vec2(0.5) - vec2(offsetX, offsetY)) / scale + vec2(0.5)",
+      "depthFormula": "dBg = 0.155 * depth; dSub = mix(0.115, 0.014, subZ) * depth",
+      "faceProtection": "主体非金框区域承受的光效比例 = 1.0 - faceProtect"
+    }
+  },
+  "global": {
+    "uniformSize": {
+      "enabled": true,
+      "targetAspect": 0.714,
+      "fitMode": "exact",
+      "canonicalSize": {
+        "width": 914,
+        "height": 1280
+      },
+      "safeMarginRatio": 0.022
+    },
+    "cardAspect": 0.714,
+    "cardBackFile": "奶油金线熊徽章卡背.png",
+    "useCustomBack": true,
+    "backTransform": {
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": -0.015
+    }
+  },
+  "cards": [
+    {
+      "index": 1,
+      "id": "card_01",
+      "folderName": "17",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻星空云海背景-1.png",
+        "sub": "星光跃动的小熊守护者-2.png",
+        "frame": "星愿守护者金色边框 UI-3.png",
+        "foil": "星愿守护者金色光线框.overlay-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1058,
+          "height": 1487
+        },
+        "detectedContentBox": {
+          "x0": 0.02198,
+          "y0": 0.00195,
+          "x1": 0.97802,
+          "y1": 0.96094
+        }
+      },
+      "params": {
+        "subScale": 1,
+        "subOffsetX": -0.005,
+        "subOffsetY": 0.015,
+        "bgScale": 1,
+        "depth": 2.4,
+        "subZ": 0.84,
+        "shadow": 1.1,
+        "thickness": 0.014,
+        "holo": 1.55,
+        "holoHue": 0,
+        "sparkle": 2,
+        "faceProtect": 0.9,
+        "useFoil": true,
+        "foilStr": 1.75,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 2,
+      "id": "card_02",
+      "folderName": "18",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻热气球云海与浮岛-1.png",
+        "sub": "童话热气球探险伙伴-2.png",
+        "frame": "ChatGPT 图像 2026年12月2日 14_19_08.png",
+        "foil": "金色云端探险家卡牌线稿-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1070,
+          "height": 1470
+        },
+        "detectedContentBox": {
+          "x0": 0.01877,
+          "y0": 0.00586,
+          "x1": 0.98123,
+          "y1": 0.97852
+        }
+      },
+      "params": {
+        "subScale": 1,
+        "subOffsetX": 0,
+        "subOffsetY": 0.03,
+        "bgScale": 1,
+        "depth": 2.4,
+        "subZ": 0.84,
+        "shadow": 1.1,
+        "thickness": 0.014,
+        "holo": 1.55,
+        "holoHue": 0,
+        "sparkle": 2,
+        "faceProtect": 1,
+        "useFoil": true,
+        "foilStr": 0.25,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 3,
+      "id": "card_03",
+      "folderName": "19",
+      "tuned": true,
+      "files": {
+        "bg": "甜梦星光帐篷卧室背景-1.png",
+        "sub": "星光下的甜梦小熊-2.png",
+        "frame": "甜梦晚安金色装饰框-3.png",
+        "foil": "甜梦晚安金箔线稿装饰-overlay-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1060,
+          "height": 1484
+        },
+        "detectedContentBox": {
+          "x0": 0.03825,
+          "y0": 0.01563,
+          "x1": 0.96175,
+          "y1": 0.94336
+        }
+      },
+      "params": {
+        "subScale": 1.01,
+        "subOffsetX": 0,
+        "subOffsetY": 0.005,
+        "bgScale": 1,
+        "depth": 2.4,
+        "subZ": 0.84,
+        "shadow": 1.1,
+        "thickness": 0.014,
+        "holo": 1.55,
+        "holoHue": 0,
+        "sparkle": 2,
+        "faceProtect": 0.9,
+        "useFoil": true,
+        "foilStr": 1.75,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 4,
+      "id": "card_04",
+      "folderName": "20",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻海底珊瑚乐园-1.png",
+        "sub": "小熊骑鲸欢乐潜水贴纸-2.png",
+        "frame": "海洋小潜员金色卡框-3.png",
+        "foil": "透明背景金色海洋卡牌边框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1054,
+          "height": 1493
+        },
+        "detectedContentBox": {
+          "x0": 0.01662,
+          "y0": 0.00586,
+          "x1": 0.98338,
+          "y1": 0.9668
+        }
+      },
+      "params": {
+        "subScale": 0.97,
+        "subOffsetX": -0.01,
+        "subOffsetY": 0.01,
+        "bgScale": 1,
+        "depth": 2.4,
+        "subZ": 0.84,
+        "shadow": 1.1,
+        "thickness": 0.014,
+        "holo": 1.55,
+        "holoHue": 0,
+        "sparkle": 2,
+        "faceProtect": 0.94,
+        "useFoil": true,
+        "foilStr": 1.75,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 5,
+      "id": "card_05",
+      "folderName": "21",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻星夜云端图书馆背景-1.png",
+        "sub": "魔法小书友与猫头鹰伙伴-2.png",
+        "frame": "魔法小书友卡牌边框-3.png",
+        "foil": "透明金色童话卡牌边框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1067,
+          "height": 1475
+        },
+        "detectedContentBox": {
+          "x0": 0.03243,
+          "y0": 0.01367,
+          "x1": 0.96757,
+          "y1": 0.95313
+        }
+      },
+      "params": {
+        "subScale": 0.99,
+        "subOffsetX": 0,
+        "subOffsetY": 0.005,
+        "bgScale": 1,
+        "depth": 2.4,
+        "subZ": 0.84,
+        "shadow": 1.1,
+        "thickness": 0.014,
+        "holo": 1.55,
+        "holoHue": 0,
+        "sparkle": 2,
+        "faceProtect": 0.9,
+        "useFoil": true,
+        "foilStr": 1.75,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 6,
+      "id": "card_06",
+      "folderName": "22",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻音乐厅舞台背景-1.png",
+        "sub": "可爱小熊指挥家与音乐伙伴-2.png",
+        "frame": "快乐指挥家 金色卡牌边框-3.png",
+        "foil": "金色乐章华丽边框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1079,
+          "height": 1457
+        },
+        "detectedContentBox": {
+          "x0": 0.04222,
+          "y0": 0.00586,
+          "x1": 0.95515,
+          "y1": 0.96289
+        }
+      },
+      "params": {
+        "subScale": 0.99,
+        "subOffsetX": 0,
+        "subOffsetY": 0,
+        "bgScale": 1,
+        "depth": 2.4,
+        "subZ": 0.84,
+        "shadow": 1.1,
+        "thickness": 0.014,
+        "holo": 1.55,
+        "holoHue": 0,
+        "sparkle": 2,
+        "faceProtect": 0.9,
+        "useFoil": true,
+        "foilStr": 1.75,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 7,
+      "id": "card_07",
+      "folderName": "23",
+      "tuned": true,
+      "files": {
+        "bg": "暖光马卡龙甜点烘焙坊-1.png",
+        "sub": "可爱熊熊烘焙派对-2.png",
+        "frame": "透明小小烘焙师金色边框-3.png",
+        "foil": "透明金色烘焙卡牌边框蕾丝-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1076,
+          "height": 1462
+        },
+        "detectedContentBox": {
+          "x0": 0.03979,
+          "y0": 0.00391,
+          "x1": 0.95756,
+          "y1": 0.96289
+        }
+      },
+      "params": {
+        "subScale": 1,
+        "subOffsetX": 0,
+        "subOffsetY": 0.07,
+        "bgScale": 1,
+        "depth": 2.4,
+        "subZ": 0.84,
+        "shadow": 1.1,
+        "thickness": 0.014,
+        "holo": 1.55,
+        "holoHue": 0,
+        "sparkle": 2,
+        "faceProtect": 0.92,
+        "useFoil": true,
+        "foilStr": 1.75,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    },
+    {
+      "index": 8,
+      "id": "card_08",
+      "folderName": "24",
+      "tuned": true,
+      "files": {
+        "bg": "梦幻星空云海背景-1.png",
+        "sub": "惊喜礼物盒彩绘小熊与兔子-2.png",
+        "frame": "惊喜礼物盒金色装饰卡框-3.png",
+        "foil": "金色礼盒卡牌光效线稿框-4.png"
+      },
+      "normalization": {
+        "originalSize": {
+          "width": 1061,
+          "height": 1483
+        },
+        "detectedContentBox": {
+          "x0": 0.02732,
+          "y0": 0.01953,
+          "x1": 0.96995,
+          "y1": 0.9707
+        }
+      },
+      "params": {
+        "subScale": 1,
+        "subOffsetX": 0,
+        "subOffsetY": 0.015,
+        "bgScale": 1,
+        "depth": 2.4,
+        "subZ": 0.84,
+        "shadow": 1.1,
+        "thickness": 0.014,
+        "holo": 1.55,
+        "holoHue": 0,
+        "sparkle": 2,
+        "faceProtect": 0.94,
+        "useFoil": true,
+        "foilStr": 1.75,
+        "foilColor": "#ffbf3c",
+        "backHolo": 0.65
+      }
+    }
+  ]
+}

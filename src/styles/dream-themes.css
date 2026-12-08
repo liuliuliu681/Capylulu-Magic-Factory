@@ -1,0 +1,136 @@
+
+/* The ambient light reaches zero alpha before any edge of its box. */
+.reward-spread-stage.has-dream {
+  background: radial-gradient(ellipse closest-side, #e6b5ff48, #b2d7ff26 56%, transparent 98%);
+}
+
+.starlight-shell[data-dream-theme] .dream-aura {
+  position: absolute;
+  inset: -23% -36%;
+  background: radial-gradient(ellipse closest-side,
+    color-mix(in srgb, var(--dream-light) 40%, transparent),
+    color-mix(in srgb, var(--dream-rim) 23%, transparent) 62%,
+    transparent 99%);
+  animation: dream-halo-drift 6s ease-in-out infinite alternate;
+}
+.is-spread .starlight-shell[data-dream-theme] .dream-aura { inset-inline: -24%; }
+.starlight-shell[data-dream-theme] .collector-halo { display: none; }
+.starlight-shell[data-dream-theme] .collector-rays { opacity: .42; }
+.starlight-shell[data-dream-theme] .collector-orbit { inset-inline: -24%; }
+.is-spread .starlight-shell[data-dream-theme] .collector-orbit { inset-inline: -15%; }
+.starlight-shell.is-dream .reward-slot-footlight {
+  inset-inline: -22%;
+  background: radial-gradient(ellipse closest-side, #ffe5aa9c, #efb9f147 55%, transparent 99%);
+}
+.starlight-shell[data-dream-theme].is-previewing .dream-aura { scale: 1.08; }
+.dream-particle-field { position: absolute; inset: 0; z-index: 2; }
+.starlight-shell.is-previewing .dream-particle-field { scale: 1.035; }
+
+.starlight-shell.is-dream .collector-edge:not(.matches-card) { visibility: hidden; }
+.starlight-shell[data-dream-theme] .matches-card .collector-edge-ring::before {
+  background: conic-gradient(#fff8e3, var(--dream-rim), var(--dream-accent),
+    #d0f5ff, var(--dream-aura), var(--dream-light), #fff8e3);
+}
+.starlight-shell[data-dream-theme] .collector-edge.matches-card {
+  filter: drop-shadow(0 0 3px var(--dream-rim)) drop-shadow(0 0 9px var(--dream-aura));
+}
+.card-overlay.is-spread .starlight-shell[data-dream-theme] .collector-edge.matches-card,
+.card-overlay.is-spread .starlight-shell[data-dream-theme] .starlight-spark { filter: none; }
+
+.dream-reveal-ring {
+  position: absolute;
+  inset: 9% -7%;
+  border-radius: 50%;
+  border: 1px solid var(--dream-rim, #ffefbc);
+  opacity: 0;
+}
+.starlight-shell.is-revealing .dream-reveal-ring {
+  animation: collector-wave 1000ms 180ms cubic-bezier(.18,.68,.32,1) both;
+}
+[data-dream-theme='dragonboat'] .dream-reveal-ring {
+  inset: 60% -17% 1%;
+  border-color: #94f4ff;
+}
+
+:is(.spark-petal,[data-trail-shape='petal']) { --dream-sprite: url('../ui/dream-sprites/petal.svg'); }
+:is(.spark-snowflake,[data-trail-shape='snowflake']) { --dream-sprite: url('../ui/dream-sprites/snowflake.svg'); }
+:is(.spark-leaf,[data-trail-shape='leaf']) { --dream-sprite: url('../ui/dream-sprites/maple.svg'); }
+:is(.spark-osmanthus,[data-trail-shape='osmanthus']) { --dream-sprite: url('../ui/dream-sprites/osmanthus.svg'); }
+:is(.spark-lantern,[data-trail-shape='lantern']) { --dream-sprite: url('../ui/dream-sprites/lantern.svg'); }
+:is(.spark-firework,[data-trail-shape='firework']) { --dream-sprite: url('../ui/dream-sprites/firework.svg'); }
+:is(.spark-water,[data-trail-shape='water']) { --dream-sprite: url('../ui/dream-sprites/water.svg'); }
+
+.starlight-shell[data-dream-theme] :is(.spark-petal,.spark-leaf,.spark-snowflake,.spark-lantern,.spark-osmanthus,.spark-firework,.spark-water),
+.is-dream-flight .flight-spark[data-trail-shape] {
+  background: var(--dream-sprite, radial-gradient(ellipse, #fff7d4, var(--collector-rim) 28%, transparent 72%)) center / contain no-repeat;
+  clip-path: none;
+  border-radius: 0;
+}
+.starlight-shell[data-dream-theme] :is(.spark-firework,.spark-snowflake,.spark-lantern,.spark-petal,.spark-leaf,.spark-water,.spark-osmanthus) {
+  width: var(--size);
+  height: var(--size);
+}
+.starlight-shell[data-dream-theme] .spark-firework {
+  width: calc(var(--size) * 1.62);
+  height: calc(var(--size) * 1.62);
+}
+.starlight-shell[data-dream-theme] .starlight-spark.spark-firework { animation-name: festival-firework; }
+.starlight-shell[data-dream-theme] .starlight-spark:is(.spark-petal,.spark-leaf,.spark-snowflake,.spark-lantern) { animation-name: dream-drift; }
+.starlight-shell[data-dream-theme] .spark-osmanthus { scale: .72; }
+.starlight-shell[data-dream-theme] .spark-ripple { border: 1px solid #b8fbf7; border-radius: 50%; background: transparent; }
+.starlight-shell[data-dream-theme] .spark-bokeh {
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff5 12%, var(--tint) 58%, transparent 100%);
+}
+.starlight-shell[data-dream-theme] .starlight-spark.spark-bokeh { scale: 1.4; }
+.starlight-shell[data-dream-theme] .spark-ember, .starlight-shell[data-dream-theme] .spark-spark {
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff 22%, var(--tint) 55%, transparent 97%);
+}
+
+.card-overlay.is-detail-enhance .dream-aura { scale: 1.07; }
+.is-dream-flight .flight-spark.is-thread {
+  height: 2.6px;
+  background: linear-gradient(90deg, #fff5be45, var(--collector-rim), var(--collector-accent), #e5fcff);
+}
+.is-dream-flight .flight-spark.is-flight-halo {
+  background: radial-gradient(circle closest-side, #fff3c4 4%, #d698ff5c 35%, transparent 99%);
+}
+.is-dream-flight .flight-spark[data-trail-shape='ripple'] { background: none; border: 1px solid #cdfdff; border-radius: 50%; }
+#btn-collection.reward-arrival-dream::after {
+  content: '✦ ✧ ★ ✧ ✦';
+  color: #fff6d8;
+  text-shadow: -10px 1px 10px #ffd86f, 10px 1px 10px #b99cff;
+}
+
+@keyframes dream-halo-drift {
+  from { opacity: .66; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+@keyframes dream-drift {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+  25% { opacity: .92; }
+  58% { opacity: .86; transform: translate(calc(var(--dx) * -.4), calc(var(--dy) * .46)) rotate(calc(var(--spin) * .5)); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(.66); }
+}
+@keyframes festival-firework {
+  0% { opacity: 0; transform: translateY(28px) scale(.05); }
+  15% { opacity: .46; transform: translateY(10px) scale(.16); }
+  28% { opacity: 1; transform: translateY(-9px) scale(.78); }
+  49% { opacity: .82; transform: translateY(-12px) scale(1.03); }
+  78%, 100% { opacity: 0; transform: translateY(-15px) rotate(var(--spin)) scale(1.19); }
+}
+
+:is(.is-reduced-motion,.is-reduced-flash) :is(.dream-aura,.dream-reveal-ring),
+.is-reduced-motion .starlight-shell[data-dream-theme] .starlight-spark {
+  animation: none;
+}
+.is-reduced-motion .starlight-shell[data-dream-theme] .starlight-spark { opacity: .65; }
+
+/* The lab uses the same layers as the live reveal. */
+[data-hide-theme='true'] :is(.starlight-spark,.starlight-flare i,.flight-spark[data-trail-shape]) { visibility: hidden; }
+[data-hide-rim='true'] .collector-edge { visibility: hidden; }
+[data-hide-aura='true'] :is(.dream-aura,.collector-halo,.collector-rays,.reward-slot-footlight,.reward-spread-stage),
+[data-hide-aura='true'] .starlight-shell::before,
+[data-hide-aura='true'] .starlight-shell::after { visibility: hidden; }
+[data-hide-burst='true'] :is(.starlight-flare,.dream-reveal-ring,.collector-reveal-wave) { display: none; }

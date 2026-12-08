@@ -1,0 +1,46 @@
+{
+  "name": "capylulu-magic-factory",
+  "version": "5.6.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive 3D card-making workshop with native WebGL holographic cards and a local collection album.",
+  "keywords": [
+    "threejs",
+    "webgl",
+    "glsl",
+    "typescript",
+    "interactive-3d"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview",
+    "preview:dist": "node scripts/serve-dist.mjs --port=4173 --open",
+    "test:release-preview": "node tests/verify_release_preview.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "lil-gui": "^0.20.0",
+    "three": "^0.175.0",
+    "three.quarks": "^0.16.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.175.0",
+    "playwright-core": "^1.51.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liuliuliu681/Capylulu-Magic-Factory.git"
+  },
+  "homepage": "https://github.com/liuliuliu681/Capylulu-Magic-Factory#readme",
+  "bugs": {
+    "url": "https://github.com/liuliuliu681/Capylulu-Magic-Factory/issues"
+  },
+  "license": "MIT"
+}

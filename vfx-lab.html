@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="./assets/brand/capylulu.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/capylulu-32.png">
+  <link rel="apple-touch-icon" href="./assets/brand/capylulu-180.png">
+  <title>橘花星尘 · 魔法特效实验台 V5.4.1</title>
+</head>
+<body class="lab-page">
+<main>
+  <header><div><a href="./">← 快乐魔法工坊</a><h1>橘花星尘 &amp; 幻梦秘藏</h1></div><span>V5.4.1 特效实验台</span></header>
+  <section class="stage" aria-label="实时特效预览"><canvas id="preview"></canvas><div class="labels"><span id="variant">单抽</span><span id="other" hidden>三连</span></div></section>
+  <section class="controls" aria-label="播放与采集">
+    <div class="timeline"><button id="play" type="button">暂停</button><input id="time" aria-label="特效时间轴" type="range" min="-.75" max="4.5" step=".005" value="0"><output id="clock">0.00 s</output></div>
+    <div class="beats" aria-label="关键帧">
+      <button type="button" data-time="-.70">幻梦预兆</button>
+      <button type="button" data-time="-.17">典藏预兆</button>
+      <button type="button" data-time=".75">汇聚</button>
+      <button type="button" data-time="1.94">蓄光</button>
+      <button type="button" data-time="2.91">绽放</button>
+      <button type="button" data-time="3.95">余韵</button>
+    </div>
+    <div class="options">
+      <label>演出
+        <select id="mode">
+          <option value="1">基础收藏 · R 单抽</option>
+          <option value="1c">星光典藏 · XR 单抽</option>
+          <option value="1u">幻梦秘藏 · UR 单抽</option>
+          <option value="3">基础收藏 · R 三连</option>
+          <option value="3c">含星光典藏 · XR 三连</option>
+          <option value="3u">含幻梦秘藏 · UR 三连</option>
+        </select>
+      </label>
+      <label>色调 <select id="palette"><option value="0">蜜金</option><option value="1">青虹</option></select></label>
+      <label>星尘密度 <input id="density" type="range" min=".2" max="1" value="1" step=".05"></label>
+      <label><input id="gentle" type="checkbox"> 减弱闪光</label>
+      <label><input id="loop" type="checkbox" checked> 循环</label>
+      <label><input id="compare" type="checkbox"> 对比两档</label>
+      <button id="shot" type="button">截图 PNG</button>
+      <button id="record" type="button">录制一轮</button>
+    </div>
+    <div class="options" aria-label="卡牌搭配与主题">
+      <label>光照 <select id="theme"><option value="day">白昼</option><option value="night">星夜</option></select></label>
+      <label>首张卡 <select id="card"></select></label>
+      <label>第二张 <select id="card-second"></select></label>
+      <label>第三张 <select id="card-third"></select></label>
+      <button id="preset-ur" type="button">预设 UR</button>
+      <button id="preset-xr" type="button">预设 XR</button>
+      <button id="preset-mix3" type="button">预设混抽</button>
+      <button id="preset-dream3" type="button">预设全幻梦</button>
+      <button id="preview-reveal" type="button" disabled>预演揭晓与入册</button>
+      <button id="preview-ambient" type="button" disabled>持续鉴赏</button>
+      <a id="card-preview" target="_blank" rel="noopener">打开原生卡面</a>
+    </div>
+    <div class="options" aria-label="幻梦秘藏 UR 着色器实验">
+      <label><input id="ur-emissive-only" type="checkbox"> 仅看自发光</label>
+      <label><input id="ur-show-emissive" type="checkbox" checked> 自发光层</label>
+      <label><input id="ur-show-fg" type="checkbox" checked> 前景枝叶层</label>
+      <label><input id="ur-show-particles" type="checkbox" checked> 卡面内部粒子</label>
+      <label>发光模式
+        <select id="ur-glow-mode">
+          <option value="">默认</option>
+          <option value="0">0 常亮</option>
+          <option value="1">1 呼吸</option>
+          <option value="2">2 闪烁</option>
+          <option value="3">3 脉动</option>
+        </select>
+      </label>
+      <label>粒子样式
+        <select id="ur-particle-type">
+          <option value="">默认</option>
+          <option value="0">0 无</option>
+          <option value="1">1 樱花</option>
+          <option value="2">2 烟火</option>
+          <option value="3">3 飘雪</option>
+          <option value="4">4 枫叶</option>
+          <option value="5">5 桂花星尘</option>
+          <option value="6">6 灯火</option>
+          <option value="7">7 水纹</option>
+          <option value="8">8 散景</option>
+        </select>
+      </label>
+      <label>自发光强度 <input id="ur-glow-strength" type="range" min="0" max="2" step="0.05" value="1"></label>
+      <label>枝叶摇曳 <input id="ur-fg-sway" type="range" min="0" max="2" step="0.05" value="1"></label>
+      <label>枝叶速率 <input id="ur-fg-speed" type="range" min="0" max="2" step="0.05" value="1"></label>
+      <button id="ur-reset" type="button">重置UR覆盖</button>
+      <a id="ur-studio-link" href="./tools/holo-card-ur-studio-v2.html" target="_blank" rel="noopener">打开原版调参工作台 ↗</a>
+    </div>
+    <div class="options" aria-label="揭晓与鉴赏分层">
+      <label><input type="checkbox" id="lab-theme" checked> 外部主题粒子</label>
+      <label><input type="checkbox" id="lab-rim" checked> 卡边辉光</label>
+      <label><input type="checkbox" id="lab-aura" checked> 背后光晕</label>
+      <label><input type="checkbox" id="lab-burst" checked> 揭晓爆发</label>
+      <label><input type="checkbox" id="lab-notice" checked> 奖励提醒</label>
+      <label><input type="checkbox" id="lab-sound"> 预演音效</label>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<div id="lab-reward-stage" hidden>
+  <button id="btn-collection" class="lab-inbox" type="button" tabindex="-1">试验卡册</button>
+  <button id="lab-exit-preview" class="lab-exit-preview" type="button">退出预演</button>
+</div>
+<script type="module" src="./src/vfx/lab.ts"></script>
+</body>
+</html>
