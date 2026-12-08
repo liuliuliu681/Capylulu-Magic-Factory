@@ -72,7 +72,7 @@ function detectReducedMotionDefault(): boolean {
 export function createDefaultSettings(): UserSettings {
   return {
     theme: 'day',
-    weather: 'clear',
+    weather: 'snow',
     snowAmbienceEnabled: true,
     soundMuted: false,
     volume: 0.75,
@@ -107,7 +107,7 @@ function sanitizeSettings(raw: unknown): UserSettings {
 
   return {
     theme: r.theme === 'night' ? 'night' : 'day',
-    weather: r.weather === 'snow' ? 'snow' : 'clear',
+    weather: r.weather === 'clear' || r.weather === 'snow' ? r.weather : def.weather,
     snowAmbienceEnabled: typeof r.snowAmbienceEnabled === 'boolean' ? r.snowAmbienceEnabled : def.snowAmbienceEnabled,
     soundMuted: typeof r.soundMuted === 'boolean' ? r.soundMuted : def.soundMuted,
     volume: typeof r.volume === 'number' && Number.isFinite(r.volume) ? Math.min(1, Math.max(0, r.volume)) : def.volume,
